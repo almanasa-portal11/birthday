@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عيد ميلاد سعيد 🎂</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎂%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Lalezar&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="balloons" aria-hidden="true"></div>
+<div id="floaters" aria-hidden="true"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<main class="stages">
+  <!-- المرحلة 1: الهدية -->
+  <section class="stage" id="giftStage">
+    <h1 class="display lead">عندك مفاجأة يا <span id="giftName"></span></h1>
+    <button class="gift" id="gift" aria-label="افتح الهدية">
+      <span class="gift-base"><i class="rib"></i></span>
+      <span class="gift-top"><span class="gift-lid"></span><i class="rib"></i><span class="bow"><i></i><i></i><b></b></span></span>
+    </button>
+    <p class="sub">اضغط على الهدية لتفتحها</p>
+  </section>
+
+  <!-- المرحلة 2: الكيكة والرسالة -->
+  <section class="stage" id="partyStage" hidden>
+    <span class="display sticker-pill" id="kicker"></span>
+    <h2 class="display who" id="who"></h2>
+
+    <button class="cake" id="cake" aria-label="اطفئ الشموع">
+      <span class="candles"><i class="candle"><b class="flame"></b></i><i class="candle"><b class="flame"></b></i><i class="candle"><b class="flame"></b></i><i class="candle"><b class="flame"></b></i><i class="candle"><b class="flame"></b></i></span>
+      <span class="tier t1"></span><span class="tier t2"></span><span class="tier t3"></span><span class="plate"></span>
+    </button>
+    <p class="hint" id="hint">اضغط على الكيكة لتطفئ الشموع 🕯️</p>
+
+    <article class="note" id="note" hidden>
+      <div class="polaroid" id="photoBox" hidden><img id="photo" alt=""></div>
+      <p class="msg" id="msg"><span id="typed"></span><span class="rest" id="rest"></span></p>
+      <p class="from display" id="from" hidden></p>
+    </article>
+
+    <div class="again" id="again" hidden>
+      <button class="btn alt" id="replay">كمان مرة 🎊</button>
+      <a class="btn ghost" href="index.html">اصنع مفاجأة مثلها</a>
+    </div>
+  </section>
+</main>
+
+<button class="sound" id="sound" aria-label="كتم الصوت أو تشغيله" hidden>🔊</button>
+<script src="common.js"></script>
+<script src="card.js"></script>
+</body>
+</html>
