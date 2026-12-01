@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مفاجأة | اصنع بطاقة عيد ميلاد</title>
+<meta name="description" content="اكتب اسم الشخص ورسالتك، واحصل على رابط بطاقة عيد ميلاد متحركة ترسلها له.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎁%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Lalezar&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="floaters" aria-hidden="true"></div>
+<div class="wrap">
+  <header class="hero">
+    <h1 class="display">اصنع مفاجأة عيد ميلاد</h1>
+    <p>اكتب الاسم والرسالة، وخذ رابطاً ترسله له. أول ما يفتحه ينفتح له صندوق هدية.</p>
+  </header>
+
+  <form class="panel" id="f" novalidate>
+    <div class="row">
+      <div class="field">
+        <label for="name">اسم المحتفل</label>
+        <input type="text" id="name" maxlength="30" placeholder="مثلاً: سارة" autocomplete="off" required>
+      </div>
+      <div class="field">
+        <label for="gender">المحتفل</label>
+        <select id="gender"><option value="m">ذكر</option><option value="f">أنثى</option></select>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="msg">رسالتك</label>
+      <textarea id="msg" maxlength="500" placeholder="اكتب له كلاماً من قلبك..."></textarea>
+      <button type="button" class="link-btn" id="suggest">اقترح لي رسالة</button>
+    </div>
+
+    <div class="field">
+      <label for="from">توقيعك</label>
+      <input type="text" id="from" maxlength="30" placeholder="مثلاً: صديقك أحمد" autocomplete="off">
+    </div>
+
+    <div class="field">
+      <label for="img">رابط صورة (اختياري)</label>
+      <input type="text" id="img" dir="ltr" placeholder="images/photo.jpg أو https://..." autocomplete="off">
+      <small>ارفع الصورة داخل مجلد images على جيتهاب واكتب مسارها، مثل images/sara.jpg</small>
+    </div>
+
+    <div class="field">
+      <span class="lbl">اللون</span>
+      <div class="swatches" id="themes" role="radiogroup"></div>
+    </div>
+
+    <div class="field">
+      <span class="lbl">الستيكرات</span>
+      <div class="chips" id="stickers" role="radiogroup"></div>
+    </div>
+
+    <div class="field">
+      <label class="check"><input type="checkbox" id="music" checked> تشغيل لحن عيد الميلاد عند فتح الهدية</label>
+    </div>
+
+    <button type="submit" class="btn" style="width:100%">أنشئ الرابط 🎁</button>
+    <p class="err" id="err" role="alert"></p>
+
+    <section class="result" id="result" hidden>
+      <h2 class="display">رابط المفاجأة جاهز</h2>
+      <input type="text" id="link" dir="ltr" readonly aria-label="رابط البطاقة">
+      <div class="actions">
+        <button type="button" class="btn" id="copy">نسخ الرابط</button>
+        <a class="btn alt" id="wa" target="_blank" rel="noopener">واتساب</a>
+        <a class="btn ghost" id="preview" target="_blank" rel="noopener">معاينة</a>
+        <button type="button" class="btn ghost" id="share" hidden>مشاركة</button>
+      </div>
+    </section>
+  </form>
+  <p class="foot">كل البيانات داخل الرابط نفسه، ولا يتم حفظ شيء على أي خادم.</p>
+</div>
+<script src="common.js"></script>
+<script src="create.js"></script>
+</body>
+</html>
